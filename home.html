@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="styles.css">
+  <audio id="bg-music" loop>
+  <source src="prettyjohn1-romantics-love-valentines-day-483357 (1).mp3" type="audio/mpeg">
+</audio>
+<script src="script.js"></script>
+<button onclick="openLetter()">Open your letter 💌</button>
+  <title>For You ❤️</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: "Arial", sans-serif;
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .container {
+      text-align: center;
+      color: white;
+      z-index: 2;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+
+    button {
+      padding: 12px 20px;
+      border: none;
+      border-radius: 25px;
+      background: white;
+      color: #ff5e78;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+    }
+
+    .letter {
+      display: none;
+      margin-top: 20px;
+      background: rgba(255,255,255,0.9);
+      color: #333;
+      padding: 20px;
+      border-radius: 15px;
+      max-width: 300px;
+      text-align: left;
+      animation: fadeIn 1s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* floating hearts */
+    .heart {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: red;
+      transform: rotate(45deg);
+      animation: floatUp 6s infinite ease-in;
+      opacity: 0.6;
+    }
+
+    .heart::before,
+    .heart::after {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: red;
+      border-radius: 50%;
+    }
+
+    .heart::before {
+      top: -10px;
+      left: 0;
+    }
+
+    .heart::after {
+      left: -10px;
+      top: 0;
+    }
+
+    @keyframes floatUp {
+      0% {
+        bottom: -50px;
+        opacity: 0;
+      }
+      50% {
+        opacity: 0.7;
+      }
+      100% {
+        bottom: 110%;
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h1>Hi Love ❤️</h1>
+    <p>I made something for you</p>
+
+    <button onclick="openLetter()">Open your letter 💌</button>
+
+    <div class="letter" id="letter">
+      <p>
+        Hey love,<br><br>
+        I just wanted to remind you how special you are to me.  
+        Every day with you feels like a blessing I never want to take for granted.  
+        Im so happy you texted me that day mennnnnnnnnnnnnn<br><br>
+
+        No matter where life takes us, I’ll always be rooting for you I don’t really know the perfect way to say this, so I’ll just say it simply.
+       
+        I love your imperfections too. The little things you might not even notice about yourself… they don’t make you less to me, they make you feel more real, 
+         
+        And I find that beautiful.
+        
+        And your voice… I don’t think you understand how much I like it and it stays with me even after we stop talking.
+       
+        You make it easy to enjoy talking to someone. You make it easy to smile without thinking too hard about it.
+     
+        I just wanted you to know that.
+. ❤️<br><br>
+
+        Yours always.
+      </p>
+    </div>
+  </div>
+
+  <script>
+    function openLetter() {
+      document.getElementById("letter").style.display = "block";
+    }
+
+    // generate floating hearts
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.style.left = Math.random() * window.innerWidth + "px";
+      heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 6000);
+    }
+
+    
+
+    setInterval(createHeart, 400);
+  </script>
+
+</body>
+</html>
